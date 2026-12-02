@@ -1,0 +1,8 @@
+#!/bin/sh
+
+day=$(date | grep -P \\d+ --only-matching | head -n 1)
+
+dirname="day$(printf '%02d' $day)"
+mkdir $dirname
+
+curl -o "$dirname/input" --cookie "session=$AOC_SESSION_TOKEN" https://adventofcode.com/2026/day/$day/input
